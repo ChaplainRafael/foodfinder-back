@@ -2,8 +2,12 @@ const express = require("express");
 const router = express.Router();
 const Recipe = require("../models/recipes");
 const authMiddleware = require("../middlewares/authMiddleware");
+const {
+  userActionLimiter,
+  spoonacularLimiter,
+} = require("../middlewares/rateLimiters");
 
-router.get("/random", async (req, res) => {
+router.get("/random", spoonacularLimiter, async (req, res) => {
   const apiKey = process.env.SPOONACULAR_API_KEY;
 
   if (!apiKey) {
@@ -41,7 +45,7 @@ router.get("/random", async (req, res) => {
   }
 });
 
-router.get("/search", async (req, res) => {
+router.get("/search", spoonacularLimiter, async (req, res) => {
   const ingredients = req.query.ingredients?.trim();
 
   if (!ingredients) {
@@ -98,7 +102,7 @@ router.get("/search", async (req, res) => {
   }
 });
 
-router.get("/:id/information", async (req, res) => {
+router.get("/:id/information", spoonacularLimiter, async (req, res) => {
   const { id } = req.params;
 
   // Spoonacular recipe IDs are positive integers.
@@ -142,7 +146,7 @@ router.get("/:id/information", async (req, res) => {
   }
 });
 
-router.post("/", authMiddleware, async (req, res) => {
+router.post("/", authMiddleware, userActionLimiter, async (req, res) => {
   try {
     const { title, image, ingredients, originalId } = req.body;
     const userId = req.user.userId;
@@ -172,7 +176,7 @@ router.post("/", authMiddleware, async (req, res) => {
   }
 });
 
-router.get("/", authMiddleware, async (req, res) => {
+router.get("/", authMiddleware, userActionLimiter, async (req, res) => {
   try {
     const recipes = await Recipe.find({ userId: req.user.userId });
     res.json(recipes);
@@ -181,7 +185,7 @@ router.get("/", authMiddleware, async (req, res) => {
   }
 });
 
-router.delete("/:id", authMiddleware, async (req, res) => {
+router.delete("/:id", authMiddleware, userActionLimiter, async (req, res) => {
   try {
     const recipe = await Recipe.findById(req.params.id);
 
