@@ -8,6 +8,7 @@ const { apiLimiter } = require("./middlewares/rateLimiters");
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 
 //MWs
 app.use(cors());

@@ -1,7 +1,15 @@
 const jwt = require("jsonwebtoken");
 
 const authMiddleware = (req, res, next) => {
-  const token = req.headers.authorization?.split(" ")[1];
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({
+      message: "Authentication required",
+    });
+  }
+
+  const token = authHeader.slice(7);
 
   if (!token) {
     return res.status(401).json({ message: "No token, authorization denied." });
