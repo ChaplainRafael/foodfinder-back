@@ -1,10 +1,10 @@
 const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const request = require("supertest");
-const app = require("../app");
+const app = require("../app").default;
 const jwt = require("jsonwebtoken");
 
-//SPEAK TO ME MACHINE SPIRIT,,,BY THE WISDOM OF THE OMNISSIAH
+//BY THE WILL OF THE OMNISSIAH
 describe("Authentication Routes", () => {
   describe("POST /api/auth/register", () => {
     test("should register a user with a hashed PW", async () => {

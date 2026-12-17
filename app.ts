@@ -1,9 +1,9 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
 
-const recipeRoutes = require("./routes/recipes");
-const authRoutes = require("./routes/auth");
-const { apiLimiter } = require("./middlewares/rateLimiters");
+import recipeRoutes from "./routes/recipes";
+import authRoutes from "./routes/auth";
+import { apiLimiter } from "./middlewares/rateLimiters";
 
 const app = express();
 
@@ -24,4 +24,4 @@ app.get("/", (req, res) => {
   res.send("API walking");
 });
 
-module.exports = app;
+export default app;
