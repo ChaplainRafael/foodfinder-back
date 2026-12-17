@@ -10,6 +10,8 @@ const {
   loginAccountLimiter,
   registerLimiter,
 } = require("../middlewares/rateLimiters");
+
+const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing-only", 10);
 //register route
 router.post(
   "/register",
