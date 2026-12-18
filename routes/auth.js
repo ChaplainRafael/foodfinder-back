@@ -4,7 +4,7 @@ const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { registerSchema, loginSchema } = require("../schemas/authSchema");
-const validateRequest = require("../middlewares/validateRequest");
+const { validateRequest } = require("../middlewares/validateRequest");
 const {
   loginIpLimiter,
   loginAccountLimiter,

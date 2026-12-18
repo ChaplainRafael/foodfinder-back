@@ -1,4 +1,5 @@
-const { z, toLowerCase } = require("zod");
+const { z } = require("zod");
+
 
 const usernameSchema = z
   .string()
@@ -9,13 +10,13 @@ const usernameSchema = z
     /^[a-zA-Z0-9_-]+$/,
     "Username can only contain letters, numbers, underscores, and hyphens.",
   )
-  .transform((username) => username.toLowerCase());
+  .transform((username:string) => username.toLowerCase());
 
 const passwordSchema = z
   .string()
   .min(1, "Password is required!")
   .refine(
-    (password) => Buffer.byteLength(password, "utf8") <= 72,
+    (password:string) => Buffer.byteLength(password, "utf8") <= 72,
     "Password cannot exceed 72 bytes.",
   );
 const registerSchema = z
@@ -30,7 +31,9 @@ const loginSchema = z
     password: passwordSchema,
   })
   .strict();
-module.exports = {
+
+
+export {
   registerSchema,
   loginSchema,
 };

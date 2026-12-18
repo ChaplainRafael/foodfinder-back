@@ -1,4 +1,7 @@
-const validateRequest = (schema) => {
+import { ZodType } from "zod";
+import type { RequestHandler } from "express";
+
+const validateRequest = (schema:ZodType):RequestHandler => {
   return (req, res, next) => {
     const result = schema.safeParse(req.body);
 
@@ -19,4 +22,4 @@ const validateRequest = (schema) => {
   };
 };
 
-module.exports = validateRequest;
+export {validateRequest};
