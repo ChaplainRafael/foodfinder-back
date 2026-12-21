@@ -1,6 +1,5 @@
-const crypto = require("node:crypto");
-const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
-
+import crypto from "node:crypto";
+import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 // General protection: all /api requests.
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -41,6 +40,10 @@ const loginAccountLimiter = rateLimit({
 
     // Malformed requests use the IP counter instead.
     if (!username) {
+      if (!req.ip) {
+      throw new Error("Unable to determine client IP");
+      }
+
       return `ip:${ipKeyGenerator(req.ip)}`;
     }
 
@@ -77,7 +80,13 @@ const userActionLimiter = rateLimit({
   standardHeaders: "draft-8",
   legacyHeaders: false,
 
-  keyGenerator: (req) => `user:${req.user.userId}`,
+  keyGenerator: (req) => {
+  if (!req.user) {
+    throw new Error("Authenticated user missing from request");
+  }
+
+  return `user:${req.user.userId}`;
+},
 
   message: {
     success: false,
@@ -98,7 +107,7 @@ const spoonacularLimiter = rateLimit({
   },
 });
 
-module.exports = {
+export {
   apiLimiter,
   loginIpLimiter,
   loginAccountLimiter,

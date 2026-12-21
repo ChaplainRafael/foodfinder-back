@@ -1,9 +1,14 @@
 declare global{
     namespace Express {
-        interface Request{
-            validatedBody:unknown
+        interface User {
+            userId: string;
         }
-    }
+
+        interface Request {
+            validatedBody: unknown;
+            user?: User;
+        }
+        }
 }
 
 export {};
